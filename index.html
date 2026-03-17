@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <button onclick="checkEligibility()">Check Eligibility</button>
+    <button onclick="checkDiscount()">Check Discount</button>
+    <button onclick="foreverone()">Check Exam Score</button>
+    <button onclick="red()">Check Data Promo</button>
+    <button onclick="gee()">Input Username</button>
+    <button onclick="sara()">Login</button>
+    <script>
+
+    function checkEligibility() {
+        var wendy= prompt("Are you wearing your Identifcation Card(ID)? Please answer with 'Yes' or 'No'");
+        wendy = wendy.toLowerCase();
+        
+        if (wendy === "yes") {
+            alert("Great! Welcome to the Event");
+        } else if (wendy === "no") {
+            alert("Please show your ID!");
+        } else {
+            alert("Invalid response. Please answer with 'Yes' or 'No'.");
+        }
+    }
+
+    function checkDiscount() {      
+        var taeyon = prompt("Are you a senior citizen? Please answer with 'Yes' or 'No'");
+        taeyon = taeyon.toLowerCase();
+
+        var tiffany = prompt("Are you a student? Please answer with 'Yes' or 'No'");
+        tiffany = tiffany.toLowerCase();
+
+        if (taeyon === "yes" && tiffany === "yes") {
+            alert("You are eligible for both senior citizen and student discounts.");
+        } else if (taeyon === "yes") {
+            alert("You are eligible for the senior citizen discount.");
+        } else if (tiffany === "yes") {
+            alert("You are eligible for the student discount.");
+        } else {
+            alert("You are not eligible for any discounts. You shall pay the original price.");
+        }
+    }
+
+    function foreverone(){
+        var sooyoung = prompt("What was your score for the first exam? Please answer with a number.");
+        sooyoung = parseFloat(sooyoung);
+
+        if ( sooyoung >= 90) {
+            alert("Excellent");
+        } else if (sooyoung >= 75) {
+            alert("Good Job.");
+        } else if (sooyoung >= 60) {
+            alert("You passed");
+        } else if (sooyoung < 60) {
+            alert("You need to review");
+        } else {
+            alert("Invalid score. Please enter a number between 0 and 100.");
+        }
+    }
+
+    function red(){
+        var yuri = prompt("What data promo would you like to avail?" + "\n" + "A → 1GB for 1 day" + "\n" + "B → 5GB for 7 days" + "\n" + "C → 10GB for 30 days");
+        yuri = yuri.toUpperCase();
+
+        switch (yuri) {
+            case "A":
+                alert("You have availed 1GB for 1 day.");
+                break;
+            case "B":
+                alert("You have availed 5GB for 7 days.");
+                break;
+            case "C":
+                alert("You have availed 10GB for 30 days.");
+                break;
+            default:
+                alert("Invalid choice. Please select A, B, or C.");
+        }
+    }
+
+    function chill(){
+        var seohyun = prompt("Please insert your FULL name!");
+        seohyun = seohyun.toLowerCase();
+
+        for (let i = 0; i < seohyun.length; i++) {
+            if (seohyun[i] === "a" || seohyun[i] === "e" || seohyun[i] === "i" || seohyun[i] === "o" || seohyun[i] === "u") {
+                alert("Your name contains the vowel: " + seohyun[i]);
+            }
+        }
+    }
+
+    function gee(){
+        var sunny = prompt("Insert your username!");
+            if (sunny.length < 6 && sunny.includes(" ")) {
+                alert("Username must be at least 6 characters long and should not contain spaces.");
+            } else if (sunny.length < 6) {
+                alert("Username must be at least 6 characters long.");
+            } else if (sunny.includes(" ")) {
+                alert("Username should not contain spaces.");
+            } else {
+                alert("Username accepted.");
+            }
+
+
+
+
+
+    }
+
+    function sara() {
+        let attempts = 0;
+        const correctPassword = "Grade9JS";
+        while (attempts < 3) {
+            let password = prompt("Enter password:");
+            if (password === correctPassword) {
+                alert("Login successful.");
+                break;
+            } else {
+                attempts++;
+                if (attempts < 3) {
+                    alert("Incorrect password. Try again.");
+                }
+            }
+        }
+        if (attempts === 3) {
+            alert("Account locked.");
+        }
+    }
+    </script>
+</body>
+</html>
